@@ -421,6 +421,22 @@ p { margin: 0; }
 .step-code label { min-height: 3em; }
 .done-title { font-weight: 700; font-size: 24px; margin-bottom: 6px; }
 .done-title:focus { outline: none; }
+/* The WhatsApp way in: a phone gets the button, a computer the QR code. The SMS code waits behind a link. */
+.wa-start { max-width: 420px; margin: 0 auto; }
+.wa-go { width: 100%; }
+.wa-hint { margin: 12px 0 0; }
+.wa-scan { display: none; }
+.wa-qr { display: block; width: 184px; height: 184px; margin: 0 auto 14px; padding: 12px; background: #ffffff; border-radius: 18px; border: 1px solid var(--hair); }
+.wa-scan p { font-size: 15px; color: var(--muted); max-width: 22em; margin: 0 auto; text-wrap: balance; }
+.wa-sms { margin-top: 18px; font-size: 15px; color: var(--muted); }
+.wa-sms a { color: inherit; text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .wa-scan { display: block; }
+  .wa-go, .wa-hint { display: none; }
+}
+.sms-way { display: none; margin-top: 28px; }
+.sms-way:target, .is-joined .sms-way { display: block; }
+.is-joined .wa-start { display: none; }
 
 /* 7. Questions */
 .faq { max-width: var(--max); margin: 0 auto; padding: var(--gap) 24px; }

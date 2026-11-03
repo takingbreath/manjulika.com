@@ -1,4 +1,5 @@
-/* manjulika.com: the invite form. Number, then a 4-digit code by SMS, then "on the list". No other scripts needed. */
+/* manjulika.com: the invite form. Number, then a 4-digit code by SMS, then "on the list". No other scripts needed.
+   The page's main way in is WhatsApp (wa.js); this form opens behind the link to #sms. */
 (function () {
   var form = document.getElementById('invite-form');
   if (!form) return;
@@ -274,6 +275,10 @@
     open.focus({ preventScroll: true });
   }
 
+  // The link to the SMS code opens the form: the number field takes the cursor.
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#sms' && steps.phone.classList.contains('is-on')) phoneInput.focus();
+  });
   resendBtn.addEventListener('click', function () { if (!resendBtn.disabled) requestCode(steps.code); });
   form.querySelector('[data-change]').addEventListener('click', function () {
     write(tabStore, null);
@@ -293,6 +298,7 @@
       note(steps.phone, '');
       if (titleEl) titleEl.textContent = titleText;
       document.body.classList.remove('is-joined');
+      if (location.hash !== '#sms') location.hash = 'sms'; // the form stays open
       show('phone');
     });
   }

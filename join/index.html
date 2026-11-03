@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.manjulika.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Try Manjulika | AI personal assistant on WhatsApp</title>
-<meta name="description" content="Manjulika, the AI personal assistant on WhatsApp, is invite-only for now. Leave your number and get a text when there is room.">
+<meta name="description" content="Manjulika, the AI personal assistant on WhatsApp, is invite-only for now. Say hi on WhatsApp and get a text when there is room.">
 <link rel="canonical" href="https://manjulika.com/join/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://manjulika.com/join/">
 <meta property="og:title" content="Try Manjulika | AI personal assistant on WhatsApp">
-<meta property="og:description" content="Manjulika, the AI personal assistant on WhatsApp, is invite-only for now. Leave your number and get a text when there is room.">
+<meta property="og:description" content="Manjulika, the AI personal assistant on WhatsApp, is invite-only for now. Say hi on WhatsApp and get a text when there is room.">
 <meta property="og:image" content="https://manjulika.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
 <link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/bricolage-v1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=19">
+<link rel="stylesheet" href="../style.css?v=20">
 <script src="../assets/js-class.js?v=1"></script>
 </head>
 <body class="join-page">
@@ -45,8 +45,19 @@
     <img class="look look-you" src="../assets/mascot/peek-over-you-640.webp" srcset="../assets/mascot/peek-over-you-480.webp 480w, ../assets/mascot/peek-over-you-640.webp 640w" sizes="(max-width: 470px) 64vw, 300px" fetchpriority="low" alt="" width="640" height="432">
   </div>
   <h1 class="join-title" data-title>Want me on your WhatsApp?</h1>
-  <p class="join-lede">I am invite-only for now. Leave your number, and I will text you when there is room.</p>
+  <p class="join-lede">I am invite-only for now. Say hi on WhatsApp, and you are in the queue. I will text you when there is room.</p>
+  <div class="wa-start">
+    <div class="wa-scan">
+      <img class="wa-qr" src="../assets/whatsapp-qr.svg?v=1" width="184" height="184" alt="QR code that opens WhatsApp with Hey Manjulika typed in">
+      <p>Scan this with your phone camera. WhatsApp opens with “Hey Manjulika” typed in. Press send, and I will answer.</p>
+      <a class="link" href="https://wa.me/918825047410?text=Hey%20Manjulika" target="_blank" rel="noopener" data-wa="desktop">Or open WhatsApp on this computer</a>
+    </div>
+    <a class="cta wa-go" href="https://wa.me/918825047410?text=Hey%20Manjulika" data-wa="join">Continue on WhatsApp</a>
+    <p class="hint wa-hint">WhatsApp opens with “Hey Manjulika” typed in. Press send, and I will answer.</p>
+    <p class="wa-sms"><a href="#sms">Rather get a code by SMS?</a></p>
+  </div>
 
+  <section class="sms-way" id="sms" aria-label="Join with a code by SMS">
   <form class="invite-form join-form" id="invite-form" novalidate data-autofocus>
     <div class="step step-phone is-on">
       <label for="wa-number">Your WhatsApp number</label>
@@ -78,7 +89,7 @@
       <button type="button" class="link" data-retry>Go back</button>
     </div>
   </form>
-
+  </section>
 </main>
 
 <footer class="join-foot">
@@ -87,7 +98,8 @@
   <a href="https://www.instagram.com/ami_manjulika_ai/" rel="me noopener" target="_blank">Instagram</a>
 </footer>
 
-<script src="../form.js?v=11" async></script>
+<script src="../form.js?v=12" async></script>
+<script src="../wa.js?v=1" async></script>
 <script src="../join.js?v=2" async></script>
 </body>
 </html>
