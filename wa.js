@@ -11,6 +11,22 @@
       a.setAttribute('data-wa', 'home');
     });
   }
+  // While Manjulika takes a break the desk takes nobody new (owner, 28 Dec 2026): the join page says
+  // so in place of its buttons and its form, and "Try Manjulika" leads there. The desk decides, so
+  // the end of the break needs no change here. No answer: the page stays as it is.
+  if (window.fetch) fetch(api + '/waitlist/state').then(function (r) { return r.json(); }).then(function (state) {
+    if (!state || state.closed !== true || typeof state.message !== 'string') return;
+    var join = document.querySelector('main.join');
+    document.querySelectorAll('a[data-try]').forEach(function (a) {
+      a.href = 'join/';
+      a.removeAttribute('data-wa');
+    });
+    if (!join) return;
+    join.querySelectorAll('.wa-start, .sms-way').forEach(function (part) { part.hidden = true; });
+    var title = join.querySelector('[data-title]'), lede = join.querySelector('.join-lede');
+    if (title) title.textContent = 'I am taking a break.';
+    if (lede) { lede.textContent = state.message; lede.setAttribute('role', 'status'); }
+  }).catch(function () {});
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[data-wa]') : null;
     if (!a || !window.fetch) return;
